@@ -1,3 +1,14 @@
 from django.contrib import admin
 
-# Register your models here.
+from shop.models import Category, SubCategory
+
+@admin.register(Category)
+class UserAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug")
+    ordering = ("name",)
+
+@admin.register(SubCategory)
+class UserAdmin(admin.ModelAdmin):
+    list_display = ("name", "slug", "category")
+    list_filter = ("category",)
+    ordering = ("name",)
